@@ -63,6 +63,7 @@ export class Inventario {
             this.productos[i] = this.productos[i - 1]
         }
         this.productos[0] = producto;
+        return `Producto agregado al inicio: ${producto.info()}`;
     }
     listarHtml() {
         let resultado = "<h3>Listado de productos:</h3>";

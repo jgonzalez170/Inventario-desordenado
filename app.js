@@ -36,5 +36,31 @@ btnEliminar.addEventListener('click', () => {
     let msg = document.getElementById('detalles');
     msg.innerHTML += `<h5>${miInventario.eliminar(codigo)}</h5>`;
 });
-const btnCancelar = document.getElementById('btnCancelar');
-const inputCodigo = document.getElementById('inputCodigo');
+const btnExtraerPrimero = document.getElementById('btnExtraerPrimero');
+btnExtraerPrimero.addEventListener('click', () => {
+    let msg = document.getElementById('detalles');
+    let producto = miInventario.extraerPrimero();
+    if (producto) {
+        msg.innerHTML += "<h5>Producto extraído:</h5>" + producto.infoHtml();
+    } else {
+        msg.innerHTML += "<h5>No hay productos para extraer</h5>";
+    }
+});
+const btnAgregarInicial = document.getElementById('btnAgregarInicial');
+btnAgregarInicial.addEventListener('click', () => {
+    let codigo = document.getElementById('codigo').value;
+    let nombre = document.getElementById('nombre').value;
+    let cantidad = parseInt(document.getElementById('cantidad').value);
+    let costo = parseFloat(document.getElementById('costo').value);
+    let producto = new Producto(codigo, nombre, cantidad, costo);
+    let msg = document.getElementById('detalles');
+    msg.innerHTML += `<h5>${miInventario.agregarInicio(producto)}</h5>`;
+});
+
+const btnPosicionar = document.getElementById('btnPosicionar');
+btnPosicionar.addEventListener('click', () => {
+    let codigo = document.getElementById('codigo').value;
+    let posicion = parseInt(document.getElementById('posicion').value);
+    let msg = document.getElementById('detalles');
+    msg.innerHTML += `<h5>${miInventario.posicionar(codigo, posicion)}</h5>`;
+});
